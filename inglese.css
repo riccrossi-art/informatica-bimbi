@@ -1,0 +1,21 @@
+/* Livia: English (parole e colori) */
+.word-card{background:#334155;border-radius:1.5rem;padding:2rem;text-align:center;margin-bottom:1.5rem}
+.word-emoji{font-size:5rem;margin-bottom:.5rem}
+.word-ita{font-size:1.8rem;font-weight:bold;color:#38BDF8}
+.options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+.opt-btn{background:#0284C7;border:none;padding:1rem;border-radius:1rem;font-size:1.2rem;font-weight:bold;transition:transform .2s}
+.opt-btn:hover:not(:disabled){transform:scale(1.05)}
+.opt-btn.right{background:#059669}
+.speak-btn{background:var(--pink);border:none;padding:.8rem 1.5rem;border-radius:1rem;font-size:1.2rem;font-weight:bold}
+
+/* Livelli, barra dei progressi e lettere */
+.word-hud{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;font-weight:bold}
+.word-bar{flex:1;min-width:140px;height:14px;background:#334155;border-radius:7px;overflow:hidden}
+.word-bar>div{height:100%;width:0;background:#10B981;transition:width .3s}
+.word-card .speak-btn{margin:1rem 0 0}
+.answer-slots,.letter-tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.slot{width:3rem;height:3.5rem;border-bottom:4px solid #38BDF8;font-size:2rem;font-weight:bold;text-align:center;line-height:3.5rem}
+.tile{width:3.75rem;height:3.75rem;border:none;border-radius:.8rem;background:#0284C7;font-size:1.6rem;font-weight:bold}
+.tile:disabled{opacity:.25}
+.word-restart{margin-left:auto;background:#475569;border:none;border-radius:.8rem;padding:.6rem 1rem;min-height:44px;font-weight:bold}
+.word-restart.sure{background:#DC2626}

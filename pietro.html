@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="css/pietro/fuoco.css">
 <link rel="stylesheet" href="css/pietro/treno.css">
 <link rel="stylesheet" href="css/pietro/tastiera.css">
+<link rel="stylesheet" href="css/compact.css">
+<link rel="stylesheet" href="css/break.css">
 </head>
 <body>
 <header>
@@ -98,12 +100,14 @@
 
 <script src="js/common.js"></script>
 <script src="js/quiz.js"></script>
+<script src="js/break.js"></script>
 <script src="js/pietro/fuoco.js"></script>
 <script src="js/pietro/treno.js"></script>
 <script src="js/pietro/matematica.js"></script>
 <script src="js/pietro/inglese.js"></script>
 <script src="js/pietro/tastiera.js"></script>
 <script>initTabs('tabs', '.tab-btn', 'tab', '.game-section');
-initAreas({ menu: 'areaMenu', bar: 'areaBar', title: 'areaTitle', back: 'areaBack', nav: 'tabs', btnSel: '.tab-btn', secSel: '.game-section' });</script>
+initAreas({ menu: 'areaMenu', bar: 'areaBar', title: 'areaTitle', back: 'areaBack', nav: 'tabs', btnSel: '.tab-btn', secSel: '.game-section' });initBreak({ who: 'pietro', name: 'Pietro', other: { who: 'livia', name: 'Livia', url: 'livia.html', emoji: '🚀' } });
+</script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+/* Stili comuni a tutte le pagine (tema-indipendenti) */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;font-size:clamp(12.5px,2.05vh,14.4px)} /* equivale a zoom 90% su iPad; rem = scala della pagina */ /* evita lo zoom del testo ruotando l'iPad */
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation} /* niente zoom col doppio tocco */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}

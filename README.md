@@ -38,12 +38,15 @@ livia.html              pagina di Livia
 css/
   common.css            stili comuni (reset, pulsanti, iPad)
   menu.css              menù delle aree
+  compact.css           schermi bassi (iPad in orizzontale)
+  break.css             finestra della pausa
   quiz.css              stili dei quiz a livelli
   pietro/               base, fuoco, treno, tastiera
   livia/                base, coding, inglese (binario.css non collegato)
 js/
   common.js             voce, schede, menù delle aree, funzioni condivise
   quiz.js               motore dei quiz a livelli (stelle, livelli, riavvio)
+  break.js              pausa ogni 15 minuti
   pietro/               fuoco, treno, matematica, inglese, tastiera
   livia/                robot, coding, debug, matematica, numeri, orologio,
                         geometria, logica, inglese-parole, inglese-frasi, italiano
@@ -74,12 +77,23 @@ js/
 - **Tastiera di Pietro**: ogni lettera A-Z e ogni numero ha un'immagine a tema pompieri e treni, anche con tasti sullo schermo per tablet.
 - **Pulsante 🔊/🔇** per silenziare la voce nel gioco di Pietro.
 
+## ⏰ Pausa ogni 15 minuti
+
+Dopo 15 minuti di gioco compare una finestra: **🌿 Faccio una pausa**, **Fai giocare Pietro/Livia** (porta all'altra pagina e riparte il conteggio) oppure *Ancora 5 minuti*.
+
+- Conta solo il tempo con la pagina aperta e visibile, e ricorda il tempo anche cambiando pagina. Se il tablet resta fermo più di 30 minuti, si riparte da zero.
+- **La pausa dura 5 minuti** con un conto alla rovescia; se si ricarica la pagina durante la pausa, la pausa continua.
+- Se è in corso un gioco a tempo o un'animazione (fuoco, treno, esecuzione del robot), la domanda aspetta che finisca.
+- **Per cambiare i tempi**: in `js/break.js` modifica `LIMIT` (secondi di gioco), `PAUSE` (durata della pausa) e `ALLOW_SNOOZE` (`false` toglie "Ancora 5 minuti").
+- **Per provare subito**: aggiungi all'indirizzo `?break=10&pause=5` (secondi), per esempio `livia.html?break=10&pause=5`.
+
 ## 📱 Compatibilità: Safari su iPad 11 pollici
 
 Le pagine sono pensate per i bambini e girano soprattutto su **iPad da 11" con Safari**, quindi ogni modifica deve rispettare queste regole:
 
 - **Tocco, non mouse**: nessuna funzione solo con `hover` o con la tastiera fisica. Ogni azione deve essere possibile toccando.
 - **Bersagli grandi**: pulsanti e aree toccabili di almeno 44 × 44 px.
+- **Scala di base al 90%**: `css/common.css` imposta la dimensione di base in `rem`, così non serve ridurre lo zoom del browser; tutte le misure importanti sono in `rem`. Con la barra di Safari l'iPad in orizzontale vede solo circa 725 px di altezza: `css/compact.css` compatta intestazioni e spazi in quel caso, così le schermate entrano senza scorrere.
 - **Layout fluido**: provare in verticale (circa 834 px di larghezza) e in orizzontale (circa 1194 px), senza scroll orizzontale della pagina.
 - **Voce**: su Safari iOS la sintesi vocale parte solo dopo un tocco dell'utente, quindi mai in automatico al caricamento.
 - **Altezza schermo**: usare `100dvh` (con `100vh` come ripiego), perché la barra di Safari cambia l'altezza visibile.
