@@ -4,11 +4,15 @@
   const { WORLDS, LEVELS, count, play, renderMaze, renderProgram, stars, newRobot } = Byte;
   const KEY = 'livia-code-stars';
   let saved = (() => {
-    try { const a = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(a) && a.length === LEVELS.length) return a; } catch (e) {}
+    try {
+      let a = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(a) && a.length === 12 && LEVELS.length === 17) a = [...a.slice(0, 4), 0, 0, 0, 0, 0, ...a.slice(4)];   // vecchio salvataggio: il mondo Isola è stato inserito dopo il Bosco
+      if (Array.isArray(a) && a.length === LEVELS.length) return a;
+    } catch (e) {}
     return LEVELS.map(() => 0);
   })();
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
-  const unlocked = i => i === 0 || saved[i - 1] > 0;
+  const unlocked = i => i === 0 || saved[i - 1] > 0 || saved[i] > 0;
   const worldOf = i => [...WORLDS].reverse().find(w => w.from <= i);
 
   let cur = saved.findIndex(s => !s);
@@ -43,7 +47,7 @@
     cur = i; program = []; open = null;
     const lv = LEVELS[cur];
     $('nextLevelBtn').hidden = true;
-    $('levelInfo').textContent = `${worldOf(cur).name} · Livello ${cur + 1} · al massimo ${lv.max} blocchi${lv.tip ? '. ' + lv.tip : ''}`;
+    $('levelInfo').textContent = `${worldOf(cur).name} · Livello ${cur + 1} · al massimo ${lv.max} blocchi${lv.targets.length > 1 ? `. Raccogli tutte le ${lv.targets.length} stelle` : ''}${lv.tip ? '. ' + lv.tip : ''}`;
     setStatus(status, '');
     renderLevels();
     draw();
@@ -119,7 +123,7 @@
       speakEn('Great job Livia!');
     } else if (res === 'wall') setStatus(status, '💥 Ops! Byte ha urtato un ostacolo!', '#EF4444');
     else if (res === 'nostar') setStatus(status, '❌ Nessuna stella da raccogliere qui!', '#EF4444');
-    else setStatus(status, '🤔 Byte non ha raccolto la stella. Riprova!', '#F59E0B');
+    else setStatus(status, Byte.last.total > 1 ? `🤔 Byte ha raccolto ${Byte.last.got} ${Byte.last.got === 1 ? 'stella' : 'stelle'} su ${Byte.last.total}. Riprova!` : '🤔 Byte non ha raccolto la stella. Riprova!', '#F59E0B');
     running = false; setBusy(false);
     $('runBtn').disabled = $('clearBtn').disabled = false;
   };

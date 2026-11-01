@@ -22,7 +22,7 @@ Ogni pagina si apre con un **menù di aree**: si sceglie l'area (carte grandi) e
 | | 🧮 Numeri e Logica | Conta e Completa |
 | | 🔤 Inglese | Inglese con Pietro |
 | | ⌨️ Lettere | Tastiera Pompieri & Treni |
-| [`livia.html`](https://riccrossi-art.github.io/informatica-bimbi/livia.html) | 💻 Coding | Lab Coding (12 livelli), Trova l'errore |
+| [`livia.html`](https://riccrossi-art.github.io/informatica-bimbi/livia.html) | 💻 Coding | Lab Coding (17 livelli), Diagrammi di flusso, Trova l'errore |
 | | 🧮 Logica e Matematica | Calcoli e tabelline, Numeri, Orologio ed Euro, Figure e Misure, Logica |
 | | 🔤 Inglese | Parole, Frasi |
 | | 📚 Italiano | Ortografia, Grammatica, Parole e Lettura |
@@ -42,14 +42,14 @@ css/
   break.css             finestra della pausa
   quiz.css              stili dei quiz a livelli
   pietro/               base, fuoco, treno, tastiera
-  livia/                base, coding, inglese (binario.css non collegato)
+  livia/                base, coding, inglese, diagrammi (binario.css non collegato)
 js/
   common.js             voce, schede, menù delle aree, funzioni condivise
   quiz.js               motore dei quiz a livelli (stelle, livelli, riavvio)
   break.js              pausa ogni 15 minuti
   pietro/               fuoco, treno, matematica, inglese, tastiera
   livia/                robot, coding, debug, matematica, numeri, orologio,
-                        geometria, logica, inglese-parole, inglese-frasi, italiano
+                        geometria, logica, diagrammi, inglese-parole, inglese-frasi, italiano
                         (binario.js e password.js: nascosti, non collegati)
 ```
 
@@ -59,7 +59,8 @@ js/
 
 ## ✨ Funzionalità principali
 
-- **Coding a blocchi**: 12 livelli in 3 mondi (🌳 Bosco, 🏙️ Città, 🚀 Spazio). Dal mondo Città c'è il blocco **🔁 Ripeti**, e il limite di blocchi obbliga a usarlo. Da 1 a 3 stelle in base ai blocchi usati (3 stelle = il minimo), i livelli si sbloccano uno dopo l'altro e i progressi restano salvati sul dispositivo.
+- **Coding a blocchi**: 17 livelli in 4 mondi (🌳 Bosco, 🏝️ Isola, 🏙️ Città, 🚀 Spazio). Bosco e Isola hanno solo sequenze di comandi, **senza cicli**; l'Isola ha più stelle da raccogliere in un solo percorso. Il blocco **🔁 Ripeti** compare solo dal mondo Città in poi, e il limite di blocchi obbliga a usarlo (per toglierlo del tutto, in `js/livia/robot.js` imposta `repeat: false` anche a Città e Spazio). Da 1 a 3 stelle in base ai blocchi usati (3 stelle = il minimo), i livelli si sbloccano uno dopo l'altro e i progressi restano salvati sul dispositivo.
+- **Diagrammi di flusso** (Livia): 5 livelli per imparare a leggere i diagrammi: i simboli (ovale, rettangolo, rombo, freccia), mettere in ordine i passi, il passo mancante, seguire un diagramma con la scelta Sì/No e trovare la domanda del rombo. Usa azioni di tutti i giorni (lavarsi i denti, attraversare la strada, ecc.).
 - **Trova l'errore**: 7 programmi di Byte sbagliati da correggere (cambiando o togliendo un blocco, oppure il numero di ripetizioni).
 - **Spegni il Fuoco**: si parte da 3 casette e 30 secondi. Se le spegni tutte in tempo passi al livello successivo (4 casette, poi 5 e così via, fino a 12).
 - **English Words a livelli**: 5 livelli che salgono dopo 5 risposte giuste al primo tentativo. Si parte da 3 scelte con disegno (Beginner), poi 4 scelte (Explorer), senza disegno (Reader), ascoltando la parola (Listener) e infine scrivendola con le lettere (Spelling Star). Il livello raggiunto resta salvato sul dispositivo. Il vocabolario ha oltre 120 parole in 3 fasce di difficoltà: le parole escono a caso, mai quelle appena viste, e il gioco ricorda quelle già incontrate (anche nelle partite successive) per variare sempre. Tra un livello e l'altro compare una schermata che spiega la novità, e un pulsante **🔄 Dal livello 1** (con doppio tocco di conferma) permette di ricominciare.
@@ -70,7 +71,7 @@ js/
   - *Figure e Misure*: lati delle figure, riconoscere le figure, metri/centimetri, chili/grammi/litri, perimetro.
   - *Logica*: serie di figure, gruppi che crescono, indovinelli numerici, chi è il più veloce, ordini.
 - **Inglese (Livia)**: *Parole* a 5 livelli con 128 parole, e *Frasi* (saluti, completa la frase, domande e risposte, traduzioni, ascolto di frasi intere).
-- **Italiano (Livia)**, per la seconda elementare: *Ortografia* (gn/gl/sc, parole scritte bene, è/e, ho/hai/ha/hanno, punteggiatura), *Grammatica* (plurali, articoli, nomi/aggettivi/verbi, tempi dei verbi, accordo), *Parole e Lettura* (contrari, sinonimi, intruso, sillabe, comprensione del testo).
+- **Italiano (Livia)**, per la seconda elementare: *Ortografia* (gn/gl/sc, parole scritte bene, è/e, ho/hai/ha/hanno, punteggiatura; **quando si risponde bene la voce legge la parola o la frase corretta**), *Grammatica* (plurali, articoli, nomi/aggettivi/verbi, tempi dei verbi, accordo), *Parole e Lettura* (contrari, sinonimi, intruso, sillabe, comprensione del testo).
 - **Conta e Completa (Pietro)**: contare i mezzi dei pompieri e dei treni, completare serie di disegni e capire dove ce n'è di più o di meno. Nessuna lettura richiesta, con la voce.
 - **Inglese con Pietro**: si ascolta una parola in inglese e si tocca l'immagine giusta: colori, animali, pompieri e treni, numeri.
 - **Il Treno di Pietro**: il capostazione chiede un treno con vagoni in un certo ordine (8 missioni); in alternativa si costruisce liberamente. Alla partenza il treno viaggia per circa 5 secondi tra alberi e case, sbuffa e arriva in stazione con una pioggia di stelle.

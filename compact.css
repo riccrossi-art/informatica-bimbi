@@ -53,3 +53,8 @@
   .keyboard-box{min-height:0!important;padding:.8rem!important;margin:.4rem 0!important}
   .key-emoji{font-size:4.5rem!important}.key-display{font-size:3rem!important}
 }
+@media (max-height:800px) and (min-width:700px){
+  .fc-node{font-size:.85rem;padding:.3rem .6rem}
+  .fc-ask{padding:.85rem 1.7rem}
+  .fc-arrow{font-size:1.1rem}
+}

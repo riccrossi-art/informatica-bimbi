@@ -1,0 +1,11 @@
+/* Livia: Diagrammi di flusso */
+.fc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .1rem}
+.fc-node{display:inline-block;padding:.4rem .75rem;font-size:.95rem;font-weight:bold;color:#1E293B;text-align:center;line-height:1.2;font-family:inherit;word-spacing:0}
+.fc-start,.fc-end{background:#34D399;border-radius:2rem}
+.fc-step{background:#7DD3FC;border-radius:.4rem}
+.fc-ask{background:#FCD34D;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:1.1rem 2.2rem;min-width:6.5rem}
+.fc-arrow{font-size:1.3rem;margin:0 .2rem;font-weight:bold}
+.fc-branch{display:inline-flex;flex-direction:column;gap:.35rem}
+.fc-row{display:flex;align-items:center}
+.fc-row i{font-style:normal;font-weight:bold;font-size:.95rem;width:1.7rem}
+.qz-opt .fc{flex-wrap:nowrap}
