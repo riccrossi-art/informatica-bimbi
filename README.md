@@ -20,11 +20,13 @@ Ogni pagina si apre con un **menù di aree**: si sceglie l'area (carte grandi) e
 | [`index.html`](https://riccrossi-art.github.io/informatica-bimbi/index.html) | Home | Collegamenti a Pietro e Livia, nota per i genitori |
 | [`pietro.html`](https://riccrossi-art.github.io/informatica-bimbi/pietro.html) | 🚒 Pompieri e Treni | Spegni il Fuoco, Il Treno di Pietro |
 | | 🧮 Numeri e Logica | Conta e Completa |
+| | 🚀 Spazio | Sistema solare (con razzo), Quiz dello spazio |
 | | 🔤 Inglese | Inglese con Pietro |
 | | ⌨️ Lettere | Tastiera Pompieri & Treni |
 | [`livia.html`](https://riccrossi-art.github.io/informatica-bimbi/livia.html) | 💻 Coding | Lab Coding (17 livelli), Diagrammi di flusso, Trova l'errore |
-| | 🧮 Logica e Matematica | Calcoli e tabelline, Numeri, Orologio ed Euro, Figure e Misure, Logica |
+| | 🧮 Logica e Matematica | Calcoli e tabelline, Moltiplicazioni, Numeri, Orologio ed Euro, Figure e Misure, Logica |
 | | 🔤 Inglese | Parole, Frasi |
+| | ✍️ Storie | Le mie storie (con l'assistente Gufetto) |
 | | 📚 Italiano | Ortografia, Grammatica, Parole e Lettura |
 
 ## 🗂️ Struttura del progetto
@@ -41,15 +43,15 @@ css/
   compact.css           schermi bassi (iPad in orizzontale)
   break.css             finestra della pausa
   quiz.css              stili dei quiz a livelli
-  pietro/               base, fuoco, treno, tastiera
-  livia/                base, coding, inglese, diagrammi (binario.css non collegato)
+  pietro/               base, fuoco, treno, spazio, tastiera
+  livia/                base, coding, inglese, diagrammi, storie (binario.css non collegato)
 js/
   common.js             voce, schede, menù delle aree, funzioni condivise
   quiz.js               motore dei quiz a livelli (stelle, livelli, riavvio)
   break.js              pausa ogni 15 minuti
-  pietro/               fuoco, treno, matematica, inglese, tastiera
+  pietro/               fuoco, treno, matematica, inglese, spazio, tastiera
   livia/                robot, coding, debug, matematica, numeri, orologio,
-                        geometria, logica, diagrammi, inglese-parole, inglese-frasi, italiano
+                        geometria, logica, moltiplicazioni, diagrammi, storie, inglese-parole, inglese-frasi, italiano
                         (binario.js e password.js: nascosti, non collegati)
 ```
 
@@ -72,11 +74,26 @@ js/
   - *Logica*: serie di figure, gruppi che crescono, indovinelli numerici, chi è il più veloce, ordini.
 - **Inglese (Livia)**: *Parole* a 5 livelli con 128 parole, e *Frasi* (saluti, completa la frase, domande e risposte, traduzioni, ascolto di frasi intere).
 - **Italiano (Livia)**, per la seconda elementare: *Ortografia* (gn/gl/sc, parole scritte bene, è/e, ho/hai/ha/hanno, punteggiatura; **quando si risponde bene la voce legge la parola o la frase corretta**), *Grammatica* (plurali, articoli, nomi/aggettivi/verbi, tempi dei verbi, accordo), *Parole e Lettura* (contrari, sinonimi, intruso, sillabe, comprensione del testo).
+- **Spazio (Pietro)**: *Sistema solare*: il Sole e gli 8 pianeti disegnati, da toccare per sentirne il nome; il pulsante **🚀 Lancia il razzo** fa il conto alla rovescia a voce e porta il razzo sul pianeta scelto (o sul successivo). *Quiz dello spazio*: Sole/Luna/Terra, pianeti colorati, contare le stelle, razzi e astronauti, indovina il pianeta. Senza lettura, con la voce.
+- **Moltiplicazioni (Livia)**: gruppi uguali, somma ripetuta, tabelline del 2, 5, 10 e poi 3 e 4, righe e colonne, problemi e il contrario (la divisione).
+- **Le mie storie (Livia)**: il gufo **Gufetto** guida a scrivere una storia in 4 passi (inizio, problema, avventura, fine): dadi delle idee, frasi per cominciare, parole magiche, consigli e domande in base a quello che si scrive, lettura a voce alta, titolo e copertina. Le storie si salvano **sul dispositivo** (la bozza anche mentre si scrive) e c'è una **copia di sicurezza** da copiare e ripristinare. Niente viene inviato a nessuno.
 - **Conta e Completa (Pietro)**: contare i mezzi dei pompieri e dei treni, completare serie di disegni e capire dove ce n'è di più o di meno. Nessuna lettura richiesta, con la voce.
 - **Inglese con Pietro**: si ascolta una parola in inglese e si tocca l'immagine giusta: colori, animali, pompieri e treni, numeri.
 - **Il Treno di Pietro**: il capostazione chiede un treno con vagoni in un certo ordine (8 missioni); in alternativa si costruisce liberamente. Alla partenza il treno viaggia per circa 5 secondi tra alberi e case, sbuffa e arriva in stazione con una pioggia di stelle.
 - **Tastiera di Pietro**: ogni lettera A-Z e ogni numero ha un'immagine a tema pompieri e treni, anche con tasti sullo schermo per tablet.
 - **Pulsante 🔊/🔇** per silenziare la voce nel gioco di Pietro.
+
+## 💡 L'assistente delle storie e l'intelligenza artificiale (LLM)
+
+Gufetto **non usa un LLM**: i consigli sono regole scritte a mano in `coach()` (`js/livia/storie.js`). È una scelta voluta:
+
+- **Il sito è statico** (GitHub Pages): per chiamare un LLM serve un server intermedio, perché la chiave non può stare nel codice della pagina (chiunque la leggerebbe). Vuol dire un servizio da gestire, con costi e limiti d'uso.
+- **Privacy**: quello che scrive una bambina di 7 anni andrebbe a un servizio esterno. Oggi niente lascia il dispositivo, e la nota per i genitori nella home lo dice.
+- **Sicurezza dei contenuti**: con un LLM servono filtri, un'impostazione molto rigida e controlli; con le regole le risposte sono sempre adatte all'età.
+- **Obiettivo educativo**: la storia deve scriverla lei. Domande e consigli la guidano senza scrivere al suo posto.
+- **Funziona senza internet** ed è gratuito.
+
+Se in futuro vorrai un LLM (solo con un genitore vicino), basta sostituire la funzione `coach()` con una che chiama un piccolo server tuo; il resto dell'app non cambia.
 
 ## ⏰ Pausa ogni 15 minuti
 
@@ -119,6 +136,12 @@ poi vai su `http://localhost:8000`.
 2. In **Settings → Pages** scegli *Deploy from a branch*, ramo `main`, cartella `/ (root)`.
 3. Dopo 1-2 minuti la pagina è online su `https://<tuo-utente>.github.io/<nome-repository>/`.
 4. Se vedi ancora la versione vecchia, forza il ricaricamento: Ctrl+Shift+R su computer. Su iPad, tieni premuto il pulsante di ricarica in Safari e scegli "Ricarica senza contenuti bloccati", oppure svuota la cache dalle impostazioni.
+
+## 🔧 Se qualcosa non funziona
+
+- **Un gioco è vuoto o compare "Questo gioco non si è caricato"**: l'avviso indica il file che manca o è vecchio. Controlla che nel repository ci siano **tutte** le cartelle `css/` e `js/` (comprese le sottocartelle `pietro` e `livia`) e, per verificarlo, apri l'indirizzo del file, per esempio `https://riccrossi-art.github.io/informatica-bimbi/js/livia/diagrammi.js`: se dà "404", il file non è stato caricato.
+- **Si vede ancora la versione vecchia**: i file `css`/`js` hanno un numero di versione (`?v=...`) nelle pagine HTML, che cambia a ogni aggiornamento, così Safari scarica quelli nuovi. Se non basta, su iPad tieni premuto il tasto di ricarica e scegli di ricaricare senza cache.
+- **Non si sente la voce**: alza il volume, controlla che l'iPad non sia in silenzioso (interruttore laterale, se impostato su "Silenzioso") e che in *Impostazioni → Accessibilità → Contenuto letto → Voci* sia scaricata una voce italiana. La voce parte solo dopo un tocco. In Ortografia, dopo una risposta giusta compare il pulsante **🔊 Ascolta** per riascoltare la parola.
 
 ## ✅ Prima di ogni push
 

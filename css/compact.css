@@ -1,0 +1,69 @@
+/* Schermi bassi (iPad in orizzontale con la barra di Safari): meno spazio sprecato, così quasi tutto entra senza scorrere */
+@media (max-height:800px) and (min-width:700px){
+  header{padding:.35rem 1rem!important}
+  header h2{font-size:1.1rem}
+  .home-link{padding:.35rem .8rem!important}
+  .area-bar{padding:.3rem 1rem 0}
+  .back-btn{min-height:44px;padding:.4rem .9rem}
+  .nav-modules,.nav-tabs{padding:.4rem 1rem!important;gap:.4rem!important}
+  .mod-btn,.tab-btn{padding:.45rem .9rem!important;font-size:.9rem!important;min-height:44px}
+  main{padding:.4rem 1rem!important}
+  .panel,.game-section{padding:.9rem 1.2rem!important;min-height:0!important}
+  .panel>h2,.game-section>h2{display:none}
+  .sub,.hint{margin:.2rem 0 .5rem!important;font-size:.95rem}
+  .area-menu{padding:.6rem 1rem}
+  .area-card{min-height:8rem;padding:.8rem}
+  /* quiz */
+  .qz-hud{margin-bottom:.5rem}
+  .qz-prompt{margin-bottom:.4rem;font-size:1rem}
+  .qz-card{padding:.7rem;margin-bottom:.7rem}
+  .qz-big{font-size:2rem}.qz-big.emoji{font-size:2.6rem}.qz-big.mid{font-size:1.6rem}.qz-big.text{font-size:1.2rem}
+  .qz-big svg{width:7.5rem;height:7.5rem}
+  .qz-opt{min-height:3.6rem;padding:.6rem;font-size:1.3rem}.qz-opt.num{font-size:2rem}.qz-opt.emoji{font-size:2.4rem}.qz-opt.mid{font-size:1.6rem}.qz-opt.sent{font-size:1rem}
+  .qz-options{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))!important;gap:.6rem}
+  .qz-btn{margin-top:.5rem}
+  .qz-status{margin-top:.5rem}
+  /* coding */
+  .world-bar{margin-bottom:.3rem}
+  .level-btn{min-width:44px;min-height:44px}
+  .workspace{gap:.8rem}
+  .grid-container{padding:.5rem}
+  .block-palette{gap:.4rem}
+  .block-palette h3{font-size:.95rem}
+  .btn-cmd{padding:.55rem}
+  .program-sequence{min-height:4.2rem!important;padding:.5rem}
+  .controls-bar{margin-top:.2rem}
+  .btn-run,.btn-clear{padding:.55rem}
+  .status-msg{margin-top:.3rem}
+  /* inglese parole */
+  .word-card{padding:.7rem;margin-bottom:.7rem}.word-emoji{font-size:3rem}.word-ita{font-size:1.4rem}.word-hud{margin-bottom:.4rem}
+  /* pietro */
+  .fire-station{margin-top:.5rem}
+  .house-box{width:7.5rem;height:8.5rem;padding:.8rem}.fire-icon{font-size:3.4rem}
+  .train-modes{margin:.3rem 0}.mode-btn{padding:.4rem 1rem;min-height:44px}
+  .order-card{padding:.4rem .8rem;margin-bottom:.5rem}
+  .order-train{font-size:1.4rem}
+  .railway{height:10.5rem;margin-bottom:.5rem}
+  .scenery{bottom:3.4rem;font-size:2rem}
+  .train-part{font-size:2rem}
+  .wagon-btn{padding:.4rem .8rem}
+  .wagon-picker{margin-bottom:.4rem}
+  .big-btn,.act-btn{padding:.5rem 1.2rem}
+  .msg{margin:.4rem 0 0!important;min-height:1.6rem!important}
+  .keyboard-box{min-height:0!important;padding:.8rem!important;margin:.4rem 0!important}
+  .key-emoji{font-size:4.5rem!important}.key-display{font-size:3rem!important}
+}
+@media (max-height:800px) and (min-width:700px){
+  .fc-node{font-size:.85rem;padding:.3rem .6rem}
+  .fc-ask{padding:.85rem 1.7rem}
+  .fc-arrow{font-size:1.1rem}
+}
+@media (max-height:800px) and (min-width:700px){
+  .space{padding:2.6rem .5rem .6rem;margin:.3rem 0}
+  .sp-body{padding:.2rem .4rem}.sp-body small{font-size:.8rem}
+}
+@media (max-height:800px) and (min-width:700px){
+  .st-bubble{padding:.4rem .8rem;margin:.3rem 0}.st-die{padding:.4rem}.st-die span{font-size:2rem}
+  .st-chips{margin:.3rem 0}.st-chip{padding:.3rem .8rem}.st-coach{padding:.4rem .8rem;min-height:0}
+  .st-top,.st-btns{margin:.4rem 0}
+}

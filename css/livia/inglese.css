@@ -14,8 +14,8 @@
 .word-bar>div{height:100%;width:0;background:#10B981;transition:width .3s}
 .word-card .speak-btn{margin:1rem 0 0}
 .answer-slots,.letter-tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
-.slot{width:48px;height:56px;border-bottom:4px solid #38BDF8;font-size:2rem;font-weight:bold;text-align:center;line-height:56px}
-.tile{width:60px;height:60px;border:none;border-radius:.8rem;background:#0284C7;font-size:1.6rem;font-weight:bold}
+.slot{width:3rem;height:3.5rem;border-bottom:4px solid #38BDF8;font-size:2rem;font-weight:bold;text-align:center;line-height:3.5rem}
+.tile{width:3.75rem;height:3.75rem;border:none;border-radius:.8rem;background:#0284C7;font-size:1.6rem;font-weight:bold}
 .tile:disabled{opacity:.25}
 .word-restart{margin-left:auto;background:#475569;border:none;border-radius:.8rem;padding:.6rem 1rem;min-height:44px;font-weight:bold}
 .word-restart.sure{background:#DC2626}

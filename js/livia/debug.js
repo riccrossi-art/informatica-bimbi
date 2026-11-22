@@ -9,8 +9,8 @@
     { lv: 2, prog: P('R M M M R M M M C') },                   // giro sbagliato
     { lv: 2, prog: P('R M M M L M M M M C') },                 // un passo di troppo
     { lv: 3, prog: P('L M M M M L M M M M C') },               // giro sbagliato
-    { lv: 4, prog: [rep(4, 'MOVE'), 'COLLECT'] },              // il ciclo è troppo corto
-    { lv: 5, prog: [rep(5, 'MOVE'), 'RIGHT', rep(4, 'MOVE'), 'COLLECT'] }
+    { lv: 9, prog: [rep(4, 'MOVE'), 'COLLECT'] },              // il ciclo è troppo corto
+    { lv: 10, prog: [rep(5, 'MOVE'), 'RIGHT', rep(4, 'MOVE'), 'COLLECT'] }
   ];
   let idx = 0, prog = [], sel = null, running = false, started = false;
   const status = $('dbgStatus'), box = $('dbgProgram');
@@ -57,7 +57,7 @@
 
   $('dbgRun').onclick = async () => {
     if (running) return;
-    running = true; sel = null; draw();
+    running = true; sel = null; draw(); setBusy(true);
     $('dbgRun').disabled = $('dbgReset').disabled = true;
     setStatus(status, '');
     const res = await play(LEVELS[PUZZLES[idx].lv], prog, $('dbgGrid'), s => {
@@ -72,7 +72,7 @@
       $('dbgNext').hidden = last;
       speakEn('Bug fixed! Great job!');
     } else setStatus(status, '🔎 Non ancora! Guarda dove si ferma Byte e cerca l\'errore.', '#F59E0B');
-    running = false;
+    running = false; setBusy(false);
     $('dbgRun').disabled = $('dbgReset').disabled = false;
   };
 

@@ -11,13 +11,13 @@
 .qz-big.text{font-size:1.4rem;line-height:1.5;font-weight:600;word-spacing:0}
 .qz-btn{background:#EC4899;color:#fff;border:none;padding:.7rem 1.4rem;border-radius:1rem;font-size:1.1rem;font-weight:bold;margin-top:1rem;min-height:48px}
 .qz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem}
-.qz-opt{background:#0284C7;color:#fff;border:none;padding:1rem;border-radius:1rem;font-size:1.6rem;font-weight:bold;min-height:72px}
+.qz-opt{background:#0284C7;color:#fff;border:none;padding:1rem;border-radius:1rem;font-size:1.6rem;font-weight:bold;min-height:4.5rem}
 .qz-opt.num{font-size:2.6rem}
 .qz-opt.emoji{font-size:3.2rem}
 .qz-opt.group{font-size:2rem}
 .qz-opt.right{background:#059669}
 .qz-opt:disabled{opacity:.3}
-.dot{display:inline-block;width:56px;height:56px;border-radius:50%;border:3px solid #fff;vertical-align:middle}
+.dot{display:inline-block;width:3.5rem;height:3.5rem;border-radius:50%;border:3px solid #fff;vertical-align:middle}
 .qz-status{margin-top:1.2rem;font-size:1.2rem;font-weight:bold;min-height:1.6rem;text-align:center}
 .qz-big.mid{font-size:1.9rem}
 .qz-big svg{max-width:100%;height:auto}

@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mondo di Pietro - Pompieri & Treni</title>
-<link rel="stylesheet" href="css/common.css">
-<link rel="stylesheet" href="css/quiz.css">
-<link rel="stylesheet" href="css/menu.css">
-<link rel="stylesheet" href="css/pietro/base.css">
-<link rel="stylesheet" href="css/pietro/fuoco.css">
-<link rel="stylesheet" href="css/pietro/treno.css">
-<link rel="stylesheet" href="css/pietro/tastiera.css">
-<link rel="stylesheet" href="css/compact.css">
-<link rel="stylesheet" href="css/break.css">
+<link rel="stylesheet" href="css/common.css?v=202611211843">
+<link rel="stylesheet" href="css/quiz.css?v=202611211843">
+<link rel="stylesheet" href="css/menu.css?v=202611211843">
+<link rel="stylesheet" href="css/pietro/base.css?v=202611211843">
+<link rel="stylesheet" href="css/pietro/fuoco.css?v=202611211843">
+<link rel="stylesheet" href="css/pietro/treno.css?v=202611211843">
+<link rel="stylesheet" href="css/pietro/tastiera.css?v=202611211843">
+<link rel="stylesheet" href="css/pietro/spazio.css?v=202611211843">
+<link rel="stylesheet" href="css/compact.css?v=202611211843">
+<link rel="stylesheet" href="css/break.css?v=202611211843">
 </head>
 <body>
 <header>
@@ -25,6 +26,7 @@
   <button class="area-card" data-area="pompieri" style="--c:#EF4444"><span class="ico">🚒</span><b>Pompieri e Treni</b><small>Spegni il fuoco, guida il treno</small></button>
   <button class="area-card" data-area="numeri" style="--c:#0284C7"><span class="ico">🧮</span><b>Numeri e Logica</b><small>Conta e completa</small></button>
   <button class="area-card" data-area="english" style="--c:#16A34A"><span class="ico">🔤</span><b>Inglese</b><small>Le prime parole</small></button>
+  <button class="area-card" data-area="spazio" style="--c:#6366F1"><span class="ico">🚀</span><b>Spazio</b><small>Il sistema solare e i razzi</small></button>
   <button class="area-card" data-area="lettere" style="--c:#F59E0B"><span class="ico">⌨️</span><b>Lettere</b><small>La tastiera magica</small></button>
 </div>
 <div class="area-bar" id="areaBar" hidden><button class="back-btn" id="areaBack">🏠 Menu</button><span id="areaTitle"></span></div>
@@ -34,6 +36,8 @@
   <button class="tab-btn" data-tab="train" data-area="pompieri">🚂 Il Treno di Pietro</button>
   <button class="tab-btn" data-tab="math" data-area="numeri">🧮 Conta e Completa</button>
   <button class="tab-btn" data-tab="english" data-area="english">🔤 Inglese con Pietro</button>
+  <button class="tab-btn" data-tab="space" data-area="spazio">🪐 Sistema solare</button>
+  <button class="tab-btn" data-tab="spacequiz" data-area="spazio">⭐ Quiz dello spazio</button>
   <button class="tab-btn" data-tab="keyboard" data-area="lettere">⌨️ Tastiera Pompieri & Treni</button>
 </nav>
 
@@ -78,12 +82,25 @@
 
   <section id="math" class="game-section">
     <h2>🧮 Conta e Completa!</h2>
-    <div id="pMath"></div>
+    <div id="pMath" data-script="js/pietro/matematica.js"></div>
   </section>
 
   <section id="english" class="game-section">
     <h2>🔤 Inglese con Pietro!</h2>
-    <div id="pEng"></div>
+    <div id="pEng" data-script="js/pietro/inglese.js"></div>
+  </section>
+
+  <section id="space" class="game-section">
+    <h2>🪐 Il Sistema Solare</h2>
+    <p class="hint">Tocca un pianeta per sentire il suo nome. Poi lancia il razzo per andarci!</p>
+    <div class="space" id="spaceScene" data-script="js/pietro/spazio.js"></div>
+    <div class="train-actions"><button class="big-btn" id="rocketGo">🚀 Lancia il razzo!</button></div>
+    <div class="msg" id="spaceMsg" aria-live="polite"></div>
+  </section>
+
+  <section id="spacequiz" class="game-section">
+    <h2>⭐ Quiz dello spazio</h2>
+    <div id="pSpaceQuiz" data-script="js/pietro/spazio.js"></div>
   </section>
 
   <section id="keyboard" class="game-section">
@@ -98,16 +115,18 @@
   </section>
 </main>
 
-<script src="js/common.js"></script>
-<script src="js/quiz.js"></script>
-<script src="js/break.js"></script>
-<script src="js/pietro/fuoco.js"></script>
-<script src="js/pietro/treno.js"></script>
-<script src="js/pietro/matematica.js"></script>
-<script src="js/pietro/inglese.js"></script>
-<script src="js/pietro/tastiera.js"></script>
+<script src="js/common.js?v=202611211843"></script>
+<script src="js/quiz.js?v=202611211843"></script>
+<script src="js/break.js?v=202611211843"></script>
+<script src="js/pietro/fuoco.js?v=202611211843"></script>
+<script src="js/pietro/treno.js?v=202611211843"></script>
+<script src="js/pietro/matematica.js?v=202611211843"></script>
+<script src="js/pietro/inglese.js?v=202611211843"></script>
+<script src="js/pietro/spazio.js?v=202611211843"></script>
+<script src="js/pietro/tastiera.js?v=202611211843"></script>
 <script>initTabs('tabs', '.tab-btn', 'tab', '.game-section');
-initAreas({ menu: 'areaMenu', bar: 'areaBar', title: 'areaTitle', back: 'areaBack', nav: 'tabs', btnSel: '.tab-btn', secSel: '.game-section' });initBreak({ who: 'pietro', name: 'Pietro', other: { who: 'livia', name: 'Livia', url: 'livia.html', emoji: '🚀' } });
+initAreas({ menu: 'areaMenu', bar: 'areaBar', title: 'areaTitle', back: 'areaBack', nav: 'tabs', btnSel: '.tab-btn', secSel: '.game-section' });checkGames();
+initBreak({ who: 'pietro', name: 'Pietro', other: { who: 'livia', name: 'Livia', url: 'livia.html', emoji: '🚀' } });
 </script>
 </body>
 </html>

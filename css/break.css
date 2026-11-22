@@ -1,0 +1,12 @@
+/* Finestra della pausa (ogni 15 minuti) */
+.break-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.9);padding:1rem}
+.break-card{background:#fff;color:#1E293B;border-radius:2rem;padding:1.6rem 1.8rem;max-width:30rem;width:100%;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.break-ico{font-size:3.5rem;line-height:1}
+.break-card h2{font-size:1.7rem;margin:.4rem 0}
+.break-card p{font-size:1.15rem;margin:.4rem 0 1rem}
+.break-btn{display:block;width:100%;border:none;border-radius:1.2rem;padding:1rem;margin:.6rem 0;font-size:1.3rem;font-weight:bold;color:#fff;min-height:56px}
+.break-btn.rest{background:#16A34A}
+.break-btn.swap{background:#8B5CF6}
+.break-btn.go{background:#2563EB}
+.break-link{background:none;border:none;color:#64748B;text-decoration:underline;font-size:1rem;min-height:44px;margin-top:.3rem}
+.break-time{font-size:3.2rem;font-weight:bold;margin:.5rem 0 1rem;font-variant-numeric:tabular-nums}

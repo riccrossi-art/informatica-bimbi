@@ -9,8 +9,9 @@ const Byte = (() => {
 
   const WORLDS = [
     { name: '🌳 Bosco', repeat: false, from: 0 },
-    { name: '🏙️ Città', repeat: true, from: 4 },
-    { name: '🚀 Spazio', repeat: true, from: 8 }
+    { name: '🏝️ Isola', repeat: false, from: 4 },     // più stelle, nessun ciclo
+    { name: '🏙️ Città', repeat: true, from: 9 },
+    { name: '🚀 Spazio', repeat: true, from: 13 }
   ];
 
   // sol = soluzione di riferimento (il suo numero di blocchi decide le 3 stelle)
@@ -19,6 +20,15 @@ const Byte = (() => {
     { size: 4, start: [0,0], dir: 1, star: [2,2], walls: [], max: 10, sol: [M,M,R,M,M,C] },
     { size: 4, start: [0,0], dir: 1, star: [3,3], walls: [[1,1],[1,2]], max: 13, sol: [R,M,M,M,L,M,M,M,C] },
     { size: 5, start: [0,0], dir: 2, star: [4,4], walls: [[1,0],[1,1],[3,2],[3,3]], max: 14, sol: [L,M,M,M,M,R,M,M,M,M,C] },
+    { size: 5, start: [0,0], dir: 1, stars: [[0,4],[4,4]], walls: [[2,1],[2,2],[2,3]], max: 13, sol: [M,M,M,M,C,R,M,M,M,M,C],
+      tip: 'Novità: ci sono due stelle! Raccoglile tutte e due con 🌟 Raccogli.' },
+    { size: 5, start: [4,0], dir: 0, stars: [[0,0],[0,4]], walls: [[2,1],[2,2],[2,3],[1,2]], max: 13, sol: [M,M,M,M,C,R,M,M,M,M,C] },
+    { size: 5, start: [0,0], dir: 1, stars: [[0,4],[2,4],[4,4]], walls: [[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]], max: 15, sol: [M,M,M,M,C,R,M,M,C,M,M,C],
+      tip: 'Tre stelle in fila lungo il bordo!' },
+    { size: 4, start: [0,0], dir: 1, stars: [[0,3],[3,3],[3,0]], walls: [[1,1],[1,2],[2,1],[2,2]], max: 16, sol: [M,M,M,C,R,M,M,M,C,R,M,M,M,C],
+      tip: 'Giro del perimetro: tre stelle agli angoli.' },
+    { size: 5, start: [2,0], dir: 1, stars: [[2,4],[0,4],[0,0]], walls: [[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]], max: 17, sol: [M,M,M,M,C,L,M,M,C,L,M,M,M,M,C],
+      tip: 'Fai un giro a sinistra per ogni angolo: ordine giusto, passi giusti!' },
     { size: 6, start: [0,0], dir: 1, star: [0,5], walls: [], max: 5, sol: [rep(5,M),C],
       tip: 'Novità: il blocco 🔁 Ripeti! Toccalo, aggiungi dentro i blocchi da ripetere e scegli quante volte con + e −.' },
     { size: 6, start: [0,0], dir: 1, star: [5,5], walls: [[2,2],[3,3]], max: 8, sol: [rep(5,M),R,rep(5,M),C] },
@@ -33,8 +43,10 @@ const Byte = (() => {
       sol: [rep(3,M,R,M,L),rep(2,M),R,rep(2,M),C], tip: 'Livello finale: scala, poi dritto, poi di nuovo dritto. Ce la fai!' }
   ];
 
+  LEVELS.forEach(l => { l.targets = l.stars || [l.star]; });   // elenco delle stelle da raccogliere
+
   const count = p => p.reduce((n, b) => n + (typeof b === 'string' ? 1 : 1 + b.body.length), 0);
-  const newRobot = lv => ({ r: lv.start[0], c: lv.start[1], dir: lv.dir, angle: lv.dir * 90 });
+  const newRobot = lv => ({ r: lv.start[0], c: lv.start[1], dir: lv.dir, angle: lv.dir * 90, got: [] });
 
   function expand(p) {                       // programma -> comandi uno per uno (con riferimento al blocco)
     const out = [];
@@ -48,7 +60,12 @@ const Byte = (() => {
   function exec(lv, rb, cmd) {               // 'ok' | 'wall' | 'win' | 'nostar'
     if (cmd === LEFT_) { rb.dir = (rb.dir + 3) % 4; rb.angle -= 90; return 'ok'; }
     if (cmd === RIGHT_) { rb.dir = (rb.dir + 1) % 4; rb.angle += 90; return 'ok'; }
-    if (cmd === COLLECT_) return rb.r === lv.star[0] && rb.c === lv.star[1] ? 'win' : 'nostar';
+    if (cmd === COLLECT_) {                  // 'got' = stella presa ma ne restano altre
+      const k = lv.targets.findIndex(t => t[0] === rb.r && t[1] === rb.c);
+      if (k < 0 || rb.got.includes(k)) return 'nostar';
+      rb.got.push(k);
+      return rb.got.length === lv.targets.length ? 'win' : 'got';
+    }
     const nr = rb.r + DR[rb.dir], nc = rb.c + DC[rb.dir];
     if (nr < 0 || nr >= lv.size || nc < 0 || nc >= lv.size || lv.walls.some(w => w[0] === nr && w[1] === nc)) return 'wall';
     rb.r = nr; rb.c = nc;
@@ -58,7 +75,7 @@ const Byte = (() => {
 
   function simulate(lv, p) {                 // senza animazione: 'win' | 'wall' | 'nostar' | 'end'
     const rb = newRobot(lv);
-    for (const s of expand(p)) { const r = exec(lv, rb, s.cmd); if (r !== 'ok') return r; }
+    for (const s of expand(p)) { const r = exec(lv, rb, s.cmd); if (r !== 'ok' && r !== 'got') return r; }
     return 'end';
   }
 
@@ -73,14 +90,14 @@ const Byte = (() => {
     return byte;
   }
   function renderMaze(grid, lv, rb) {
-    grid.style.setProperty('--cell', lv.size > 5 ? '46px' : '55px');
+    grid.style.setProperty('--cell', lv.size > 5 ? '2.9rem' : '3.44rem');
     grid.style.gridTemplateColumns = `repeat(${lv.size}, var(--cell))`;
     grid.innerHTML = '';
     for (let r = 0; r < lv.size; r++) for (let c = 0; c < lv.size; c++) {
       const cell = document.createElement('div');
       cell.className = 'cell';
       if (lv.walls.some(w => w[0] === r && w[1] === c)) cell.classList.add('wall');
-      else if (r === lv.star[0] && c === lv.star[1]) cell.textContent = '🌟';
+      else if (lv.targets.some(t => t[0] === r && t[1] === c)) cell.textContent = '🌟';
       grid.appendChild(cell);
     }
     const byte = document.createElement('div');
@@ -94,8 +111,11 @@ const Byte = (() => {
     byte.style.transition = '';
   }
 
+  const last = { got: 0, total: 0 };           // quante stelle ha preso Byte nell'ultima esecuzione
+
   async function play(lv, p, grid, onStep) {  // esegue con animazione
     const rb = newRobot(lv);
+    last.got = 0; last.total = lv.targets.length;
     renderMaze(grid, lv, rb);
     for (const s of expand(p)) {
       if (onStep) onStep(s);
@@ -103,7 +123,8 @@ const Byte = (() => {
       const res = exec(lv, rb, s.cmd);
       const byte = place(grid, lv, rb);
       if (res === 'wall') byte.classList.add('hit');
-      if (res !== 'ok') return res;
+      if (res === 'got' || res === 'win') { last.got = rb.got.length; grid.children[rb.r * lv.size + rb.c].textContent = ''; }
+      if (res !== 'ok' && res !== 'got') return res;
     }
     return 'end';
   }
@@ -141,5 +162,5 @@ const Byte = (() => {
     });
   }
 
-  return { WORLDS, LEVELS, rep, count, expand, exec, simulate, stars, renderMaze, play, renderProgram, newRobot, LABELS };
+  return { WORLDS, LEVELS, last, rep, count, expand, exec, simulate, stars, renderMaze, play, renderProgram, newRobot, LABELS };
 })();

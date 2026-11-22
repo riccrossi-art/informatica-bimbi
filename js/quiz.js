@@ -35,7 +35,7 @@ const Quiz = (() => {
     const q$ = s => root.querySelector(s), status = q$('.qz-status');
     const load = () => { try { return Math.min(+localStorage.getItem(cfg.key) || 0, LV.length - 1); } catch (e) { return 0; } };
     const save = n => { try { localStorage.setItem(cfg.key, n); } catch (e) {} };
-    let lv = load(), progress = 0, cur = null, locked = false, missed = false, epoch = 0, sure = null, recent = [];
+    let lv = load(), progress = 0, cur = null, locked = false, missed = false, epoch = 0, sure = null, recent = [], replay = null;
     const later = (f, ms) => { const e = epoch; setTimeout(() => { if (e === epoch) f(); }, ms); };
     const show = (el, on) => { el.hidden = !on; el.style.display = on ? '' : 'none'; };
     const say = (t, lang) => { if (cfg.lang && t) speak(t, lang || cfg.lang); };
@@ -51,7 +51,7 @@ const Quiz = (() => {
       let q;
       for (let t = 0; t < 8; t++) { q = LV[lv].make(); if (!recent.includes(q.id)) break; }
       recent.push(q.id); if (recent.length > 5) recent.shift();
-      cur = q; locked = false; missed = false;
+      cur = q; locked = false; missed = false; replay = null;
       q$('.qz-prompt').textContent = q.prompt;
       const big = q$('.qz-big');
       big.className = 'qz-big ' + (q.bigClass || '');
@@ -97,7 +97,9 @@ const Quiz = (() => {
       }
       hud();
       setStatus(status, msg, '#10B981');
-      later(up ? intro : next, up ? 1800 : (progress === 0 ? 2500 : 1400));
+      const audio = !!(cfg.lang && cur.sayOk);                       // se c'è la voce, lascia il tempo di sentirla e di riascoltarla
+      if (audio) { replay = cur.sayOk; show(q$('.qz-say'), true); }
+      later(up ? intro : next, (up ? 1800 : (progress === 0 ? 2500 : 1400)) + (audio ? 1500 : 0));
       say(spoken, cur.lang);
     }
 
@@ -107,7 +109,7 @@ const Quiz = (() => {
       if (b._o.ok) { b.classList.add('right'); win(); }
       else { missed = true; b.disabled = true; setStatus(status, cfg.tryAgain, '#EF4444'); say(b._o.say, cur.lang); }
     });
-    q$('.qz-say').onclick = () => say(cur.say, cur.lang);
+    q$('.qz-say').onclick = () => say(replay || cur.say, cur.lang);
     q$('.qz-go').onclick = next;
     q$('.qz-restart').onclick = e => {      // serve un secondo tocco per confermare
       const btn = e.currentTarget;

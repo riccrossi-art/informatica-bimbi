@@ -6,18 +6,26 @@ const shuffle = a => {
   return a;
 };
 
+// Segnala che un gioco a tempo o un'animazione è in corso: la pausa aspetta che finisca
+const setBusy = on => document.body.toggleAttribute('data-busy', on);
+
 function setStatus(el, msg, color) { el.textContent = msg; el.style.color = color || ''; }
 
 /* Voce (sintesi vocale del browser). Restituisce false se non supportata. */
 let muted = false;
+if ('speechSynthesis' in window && speechSynthesis.getVoices) speechSynthesis.getVoices();   // fa caricare le voci in anticipo
 function speak(text, lang = 'it-IT') {
   if (!('speechSynthesis' in window)) return false;
   if (muted) return true;
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const ss = window.speechSynthesis, u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
-    speechSynthesis.speak(u);
+    const voices = ss.getVoices ? ss.getVoices() : [];      // sceglie una voce della lingua giusta, se già caricata
+    const v = voices.find(x => x.lang && x.lang.replace('_', '-') === lang) || voices.find(x => x.lang && x.lang.slice(0, 2) === lang.slice(0, 2));
+    if (v) u.voice = v;
+    const go = () => { if (typeof ss.resume === 'function') ss.resume(); ss.speak(u); };
+    if (ss.speaking || ss.pending) { ss.cancel(); setTimeout(go, 80); }   // Safari: dopo cancel() serve una piccola attesa
+    else go();
   } catch (e) { return false; }
   return true;
 }
@@ -64,4 +72,15 @@ function initAreas(cfg) {
   menu.addEventListener('click', e => { const c = e.target.closest('.area-card'); if (c) open(c); });
   $(cfg.back).onclick = home;
   home();
+}
+
+/* Se un gioco non si è caricato (file mancante su GitHub o vecchia versione in cache) lo dice, invece di restare vuoto */
+function checkGames() {
+  addEventListener('load', () => {
+    document.querySelectorAll('section > div[data-script]').forEach(d => {   // solo i contenitori dei giochi
+      if (d.children.length || d.textContent.trim()) return;
+      d.innerHTML = '<p class="load-error">⚠️ Questo gioco non si è caricato.' + ` Manca o è vecchio il file <b>${d.dataset.script}</b>.`
+        + ' Controlla che tutti i file delle cartelle css e js siano su GitHub e ricarica la pagina (su iPad: tieni premuto il tasto di ricarica).</p>';
+    });
+  });
 }

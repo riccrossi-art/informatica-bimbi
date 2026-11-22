@@ -59,7 +59,7 @@
         return;
       }
     }
-    going = true;
+    going = true; setBusy(true);
     setStatus(msg, '');
     rail.classList.remove('go', 'arrived'); void rail.offsetWidth; rail.classList.add('go');
     speak('Ciuf ciuf! Si parte!');
@@ -78,7 +78,7 @@
       setStatus(msg, `🎉 Che bel treno con ${n} vagoni!`, '#15803D');
       speak(`Evviva! Un treno con ${NUM[n]} vagoni!`);
     }
-    going = false;
+    going = false; setBusy(false);
   }
 
   document.querySelector('#train .wagon-picker').addEventListener('click', e => {

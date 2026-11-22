@@ -1,0 +1,44 @@
+/* Livia: Le mie storie */
+#lStorie{position:relative}
+.st-top,.st-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0;align-items:center}
+.st-flash{background:#064E3B;border:2px solid #10B981;border-radius:1rem;padding:.7rem 1rem;font-weight:bold;margin-bottom:.6rem}
+.st-banner{background:rgba(250,204,21,.15);border:2px dashed #FACC15;border-radius:1rem;padding:.7rem 1rem;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.st-empty{opacity:.8;margin:1rem 0}
+.st-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:.7rem;margin:.8rem 0}
+.st-card{display:flex;align-items:center;gap:.7rem;background:rgba(127,127,127,.15);border-radius:1.2rem;padding:.6rem .8rem}
+.st-cover{font-size:2.4rem;line-height:1}.st-cover.big{font-size:3.4rem}
+.st-info{flex:1;display:flex;flex-direction:column;min-width:0}
+.st-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-info small{opacity:.7}
+.st-ic{width:44px;height:44px;border:none;border-radius:.8rem;background:rgba(127,127,127,.3);font-size:1.3rem}
+.st-ic.sure{background:#DC2626}
+.st-link{background:none;border:none;text-decoration:underline;opacity:.8;min-height:44px;padding:0 .4rem}
+.st-btn2{background:#475569;color:#fff;border:none;border-radius:1rem;padding:.7rem 1.1rem;font-weight:bold;min-height:48px}
+.st-btns .qz-btn{margin-top:0}.st-btns .go{background:#10B981}
+.st-backup{margin-top:1rem;background:rgba(127,127,127,.1);border-radius:1rem;padding:.6rem .9rem}
+.st-backup summary{font-weight:bold;min-height:44px;display:flex;align-items:center}
+.st-backup p{opacity:.85;margin:.3rem 0}
+.st-note{margin-top:.3rem;font-weight:bold}
+.st-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.st-step{letter-spacing:.25rem;color:#A78BFA}
+.st-bubble{display:flex;gap:.6rem;align-items:flex-start;background:rgba(167,139,250,.18);border-radius:1.2rem;padding:.7rem 1rem;margin:.5rem 0;line-height:1.4}
+.st-bubble>:first-child{font-size:1.8rem;line-height:1}
+.st-lab{display:block;font-weight:bold;margin:.6rem 0}
+#lStorie input[type=text],#lStorie textarea{width:100%;font:inherit;font-size:16px!important;padding:.7rem;border-radius:.8rem;border:2px solid #475569;background:#0F172A;color:#F8FAFC;margin-top:.3rem}
+#lStorie textarea{resize:vertical;line-height:1.5}
+.st-dice{display:flex;gap:.7rem;flex-wrap:wrap;margin:.5rem 0}
+.st-die{flex:1;min-width:8rem;background:rgba(127,127,127,.18);border-radius:1.2rem;padding:.7rem;text-align:center;display:flex;flex-direction:column;gap:.3rem}
+.st-die span{font-size:2.6rem;line-height:1}.st-die small{font-size:.9rem}
+.st-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.st-chip{background:rgba(127,127,127,.25);border:none;border-radius:2rem;padding:.5rem .9rem;min-height:44px;font-size:.9rem}
+.st-chips.words .st-chip{background:rgba(52,211,153,.2)}
+.st-coach{background:rgba(250,204,21,.15);border-radius:1rem;padding:.6rem .9rem;line-height:1.5;min-height:2.4rem}
+.st-coach.ok{background:rgba(52,211,153,.2)}.st-coach.warn{background:rgba(248,113,113,.25)}
+.st-covers{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.st-cv{width:48px;height:48px;font-size:1.7rem;border-radius:.8rem;border:3px solid transparent;background:rgba(127,127,127,.2)}
+.st-cv.sel{border-color:#FACC15}
+.st-preview,.st-read{line-height:1.6}
+.st-preview{background:rgba(127,127,127,.1);border-radius:1rem;padding:.4rem 1rem;margin:.5rem 0}
+.st-preview p,.st-read p{margin:.5rem 0;font-size:1.05rem}
+.st-rtitle{display:flex;align-items:center;gap:.8rem;margin-bottom:.4rem}
+.st-rtitle h3{font-size:1.5rem}

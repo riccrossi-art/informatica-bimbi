@@ -15,6 +15,7 @@ function showTime(sec) {
 function buildFire() {
   clearInterval(timer);
   fireState = 'ready';
+    setBusy(false);
   const st = $('fireStation');
   st.innerHTML = '';
   for (let i = 1; i <= housesFor(level); i++) {
@@ -35,6 +36,7 @@ function buildFire() {
 function endFire(won) {
   clearInterval(timer);
   fireState = won ? 'won' : 'lost';
+    setBusy(false);
   const msg = $('fireMsg');
   msg.className = 'msg ' + (won ? 'win' : 'lose');
   if (won) {
@@ -58,6 +60,7 @@ function tick() {
 $('fireBtn').onclick = () => {
   if (fireState === 'ready') {
     fireState = 'playing';
+    setBusy(true);
     endAt = Date.now() + FIRE_SECONDS * 1000;
     $('fireBtn').style.display = 'none';
     $('fireMsg').textContent = '🚒 Spegni, spegni, spegni!';

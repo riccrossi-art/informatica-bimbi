@@ -6,24 +6,25 @@
   const common = { lang: null, praise: ['🌟 Esatto!', '🌟 Bravissima Livia!', '🌟 Perfetto!'], retryOk: '✅ Giusto! Al prossimo, al primo colpo!', tryAgain: '🤔 Ci sei quasi, riprova!' };
   const fill = (items, prompt, cls) => () => {                 // frase con ❓ e una risposta giusta tra più possibilità
     const [f, ok, ...w] = pick(items);
-    return { id: f, prompt, big: f.replace('___', '❓'), bigClass: 'mid', optClass: cls || 'mid', options: [{ label: ok, ok: true }, ...w.map(label => ({ label }))] };
+    const full = f.replace('___', ok);
+    return { id: f, prompt, big: f.replace('___', '❓'), bigClass: 'mid', optClass: cls || 'mid', sayOk: full, okMsg: full, options: [{ label: ok, ok: true }, ...w.map(label => ({ label }))] };
   };
 
   /* ===== ORTOGRAFIA ===== */
   const DIG = [['monta', 'gn', 'a'], ['spu', 'gn', 'a'], ['ba', 'gn', 'o'], ['lasa', 'gn', 'a'], ['ra', 'gn', 'o'], ['fi', 'gl', 'io'], ['a', 'gl', 'io'], ['fo', 'gl', 'ia'],
     ['fami', 'gl', 'ia'], ['coni', 'gl', 'io'], ['', 'sc', 'uola'], ['', 'sc', 'arpa'], ['', 'sc', 'immia'], ['pe', 'sc', 'e'], ['', 'sc', 'ivolo']];
-  const digrafi = () => { const [a, d, b] = pick(DIG); return { id: a + d + b, prompt: 'Quali lettere mancano?', big: `${a}❓${b}`, optClass: 'mid', options: choice(d, ['gn', 'gl', 'sc', 'ci', 'gh']) }; };
+  const digrafi = () => { const [a, d, b] = pick(DIG); return { id: a + d + b, prompt: 'Quali lettere mancano?', big: `${a}❓${b}`, optClass: 'mid', sayOk: a + d + b, okMsg: a + d + b, options: choice(d, ['gn', 'gl', 'sc', 'ci', 'gh']) }; };
   const BENE = ['scuola|squola|scuolla|scoula', 'quaderno|cuaderno|quadermo|quadrerno', 'acqua|aqua|acqa|acua', 'cuore|quore|cuoe|cuorre', 'coniglio|conilio|cogniglio|coniglo',
     'famiglia|familia|famigglia|faniglia', 'pesce|pece|pesche|pessce', 'scimmia|simmia|scimia|scimmmia', 'ombrello|ombrelo|onbrello|ombrelllo', 'lampada|lampata|lanpada|lamppada',
     'cuoco|quoco|cuocco|cuoko', 'ragno|ragnio|ranio|raggno'].map(s);
-  const scritta = () => { const [ok, ...w] = pick(BENE); return { id: ok, prompt: 'Quale parola è scritta bene?', big: '✍️', optClass: 'mid', options: [{ label: ok, ok: true }, ...w.map(label => ({ label }))] }; };
+  const scritta = () => { const [ok, ...w] = pick(BENE); return { id: ok, prompt: 'Quale parola è scritta bene?', big: '✍️', optClass: 'mid', sayOk: ok, okMsg: ok, options: [{ label: ok, ok: true }, ...w.map(label => ({ label }))] }; };
   const E = ['Il cielo ___ azzurro.|è|e', 'Marco ___ Livia giocano.|e|è', 'Il gatto ___ nero.|è|e', 'Mi piacciono le mele ___ le pere.|e|è', 'La mamma ___ in cucina.|è|e',
     'Pane ___ latte per colazione.|e|è', '___ un gatto sul tetto.|C\'è|Ce|Ci è', 'Ieri ___ il sole.|c\'era|cera|ceera', 'Dov\'___ la mia penna?|è|e'].map(s);
   const H = ['Io ___ sette anni.|ho|o', 'Tu ___ un libro?|hai|ai', 'Mia sorella ___ un gatto.|ha|a', 'Loro ___ fame.|hanno|anno', 'Vado ___ scuola.|a|ha', 'Vuoi il rosso ___ il blu?|o|ho',
     'Quest\' ___ vado al mare.|anno|hanno', 'Il bimbo ___ sonno.|ha|a', 'Noi ___ sete.|abbiamo|abiamo'].map(s);
   const PUNTI = ['Come ti chiami|?', 'Che bella giornata|!', 'Oggi piove|.', 'Dove abiti|?', 'Evviva, abbiamo vinto|!', 'Il cane dorme|.', 'Quanti anni hai|?', 'Aiuto|!', 'Mamma prepara la cena|.'].map(s);
-  const punto = () => { const [f, m] = pick(PUNTI); return { id: f, prompt: 'Quale segno va alla fine della frase?', big: f + ' ❓', optClass: 'num', options: ['.', '?', '!', ','].map(x => ({ label: x, ok: x === m })) }; };
-  Quiz.mount({ el: $('lOrt'), key: 'livia-ort-level', tab: 'ortografia', ...common, levels: [
+  const punto = () => { const [f, m] = pick(PUNTI); return { id: f, prompt: 'Quale segno va alla fine della frase?', big: f + ' ❓', optClass: 'num', sayOk: f + m, okMsg: f + m, options: ['.', '?', '!', ','].map(x => ({ label: x, ok: x === m })) }; };
+  Quiz.mount({ el: $('lOrt'), key: 'livia-ort-level', tab: 'ortografia', ...common, lang: 'it-IT', levels: [   // lang: la parola giusta viene letta a voce
     { name: 'GN, GL, SC', intro: 'Completa le parole con le lettere giuste.', make: digrafi },
     { name: 'Come si scrive?', intro: 'Una sola parola è scritta bene.', make: scritta },
     { name: 'È oppure E?', intro: 'È (verbo) o e (congiunzione)? Attenzione anche a c\'è!', make: fill(E, 'Scegli la parola giusta.') },
