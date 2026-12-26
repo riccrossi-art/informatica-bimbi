@@ -24,7 +24,7 @@ Ogni pagina si apre con un **menù di aree**: si sceglie l'area (carte grandi) e
 | | 🔤 Inglese | Inglese con Pietro |
 | | ⌨️ Lettere | Tastiera Pompieri & Treni |
 | [`livia.html`](https://riccrossi-art.github.io/informatica-bimbi/livia.html) | 💻 Coding | Lab Coding (17 livelli), Diagrammi di flusso, Trova l'errore |
-| | 🧮 Logica e Matematica | Calcoli e tabelline, Moltiplicazioni, Numeri, Orologio ed Euro, Figure e Misure, Logica |
+| | 🧮 Logica e Matematica | Calcoli e tabelline, Moltiplicazioni, Tabelline fino al 10, Numeri, Orologio ed Euro, Figure e Misure, Logica |
 | | 🔤 Inglese | Parole, Frasi |
 | | ✍️ Storie | Le mie storie (con l'assistente Gufetto) |
 | | 📚 Italiano | Ortografia, Grammatica, Parole e Lettura |
@@ -51,7 +51,7 @@ js/
   break.js              pausa ogni 15 minuti
   pietro/               fuoco, treno, matematica, inglese, spazio, tastiera
   livia/                robot, coding, debug, matematica, numeri, orologio,
-                        geometria, logica, moltiplicazioni, diagrammi, storie, inglese-parole, inglese-frasi, italiano
+                        geometria, logica, moltiplicazioni, tabelline, diagrammi, storie, inglese-parole, inglese-frasi, italiano
                         (binario.js e password.js: nascosti, non collegati)
 ```
 
@@ -75,6 +75,7 @@ js/
 - **Inglese (Livia)**: *Parole* a 5 livelli con 128 parole, e *Frasi* (saluti, completa la frase, domande e risposte, traduzioni, ascolto di frasi intere).
 - **Italiano (Livia)**, per la seconda elementare: *Ortografia* (gn/gl/sc, parole scritte bene, è/e, ho/hai/ha/hanno, punteggiatura; **quando si risponde bene la voce legge la parola o la frase corretta**), *Grammatica* (plurali, articoli, nomi/aggettivi/verbi, tempi dei verbi, accordo), *Parole e Lettura* (contrari, sinonimi, intruso, sillabe, comprensione del testo).
 - **Spazio (Pietro)**: *Sistema solare*: il Sole e gli 8 pianeti disegnati, da toccare per sentirne il nome; il pulsante **🚀 Lancia il razzo** fa il conto alla rovescia a voce e porta il razzo sul pianeta scelto (o sul successivo). *Quiz dello spazio*: Sole/Luna/Terra, pianeti colorati, contare le stelle, razzi e astronauti, indovina il pianeta. Senza lettura, con la voce.
+- **Tabelline fino al 10 (Livia)**: si sceglie con un tocco la tabellina da allenare (2, 3, 4… fino al 10) oppure 🎯 *Tutte*. Domande di tipo 7 × 8 = ❓, 7 × ❓ = 56 e 56 ÷ 7 = ❓, con risposte vicine (per esempio 49 e 63 vicino a 56). Dopo 5 risposte giuste al primo tentativo la tabellina si segna ✅ (e resta segnata). C'è anche un promemoria *📖 Guarda le tabelline* con tutte le tabelline scritte.
 - **Moltiplicazioni (Livia)**: gruppi uguali, somma ripetuta, tabelline del 2, 5, 10 e poi 3 e 4, righe e colonne, problemi e il contrario (la divisione).
 - **Le mie storie (Livia)**: il gufo **Gufetto** guida a scrivere una storia in 4 passi (inizio, problema, avventura, fine): dadi delle idee, frasi per cominciare, parole magiche, consigli e domande in base a quello che si scrive, lettura a voce alta, titolo e copertina. Le storie si salvano **sul dispositivo** (la bozza anche mentre si scrive) e c'è una **copia di sicurezza** da copiare e ripristinare. Niente viene inviato a nessuno.
 - **Conta e Completa (Pietro)**: contare i mezzi dei pompieri e dei treni, completare serie di disegni e capire dove ce n'è di più o di meno. Nessuna lettura richiesta, con la voce.

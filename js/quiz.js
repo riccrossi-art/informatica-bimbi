@@ -21,9 +21,10 @@ const Quiz = (() => {
     return [{ label: ans, ok: true }, ...wrong.map(x => ({ label: x }))];
   }
 
-  const TPL = `<div class="qz-hud"><span>⭐ Livello <b class="qz-lv">1</b>: <span class="qz-name"></span></span>
+  const TPL = `<div class="qz-hud"><span>⭐ <span class="qz-lvtxt">Livello <b class="qz-lv">1</b>: </span><span class="qz-name"></span></span>
     <div class="qz-bar" role="progressbar" aria-valuemin="0"><div class="qz-fill"></div></div><span class="qz-prog"></span>
     <button class="qz-restart">🔄 Dal livello 1</button></div>
+    <div class="qz-pick" hidden></div>
     <p class="qz-prompt"></p>
     <div class="qz-card"><div class="qz-big"></div>
       <button class="qz-btn qz-say" hidden>🔊 Ascolta</button><button class="qz-btn qz-go" hidden>▶️ Continua</button></div>
@@ -39,6 +40,14 @@ const Quiz = (() => {
     const later = (f, ms) => { const e = epoch; setTimeout(() => { if (e === epoch) f(); }, ms); };
     const show = (el, on) => { el.hidden = !on; el.style.display = on ? '' : 'none'; };
     const say = (t, lang) => { if (cfg.lang && t) speak(t, lang || cfg.lang); };
+    // cfg.pick: si sceglie liberamente il livello (es. la tabellina da allenare); i livelli completati si segnano con ✅
+    const doneKey = cfg.key + '-done';
+    let done = [];
+    try { done = JSON.parse(localStorage.getItem(doneKey)) || []; } catch (e) {}
+    function renderPick() {
+      q$('.qz-pick').innerHTML = LV.map((l, i) => `<button class="qz-pk${i === lv ? ' on' : ''}${done.includes(i) ? ' done' : ''}" data-i="${i}" aria-label="${l.name}">${l.short || i + 1}</button>`).join('');
+    }
+    if (cfg.pick) { show(q$('.qz-pick'), true); show(q$('.qz-restart'), false); show(q$('.qz-lvtxt'), false); }
 
     function hud() {
       q$('.qz-lv').textContent = lv + 1;
@@ -46,6 +55,7 @@ const Quiz = (() => {
       q$('.qz-prog').textContent = '⭐'.repeat(progress) + '☆'.repeat(NEED - progress);
       q$('.qz-fill').style.width = (progress / NEED * 100) + '%';
       q$('.qz-bar').setAttribute('aria-valuenow', progress);
+      if (cfg.pick) renderPick();
     }
     function next() {
       let q;
@@ -92,7 +102,10 @@ const Quiz = (() => {
       let spoken = cur.sayOk, up = false;
       if (progress >= NEED) {
         progress = 0;
-        if (lv < LV.length - 1) { lv++; save(lv); up = true; msg = `🎉 Level up! Livello ${lv + 1}: ${LV[lv].name}`; spoken = cfg.levelUpSay || spoken; }
+        if (cfg.pick) {
+          if (!done.includes(lv)) { done.push(lv); try { localStorage.setItem(doneKey, JSON.stringify(done)); } catch (e) {} }
+          msg = `🏆 ${LV[lv].name}: completata! Scegli un'altra oppure continua ad allenarti.`;
+        } else if (lv < LV.length - 1) { lv++; save(lv); up = true; msg = `🎉 Level up! Livello ${lv + 1}: ${LV[lv].name}`; spoken = cfg.levelUpSay || spoken; }
         else { msg = '🏆 Fantastico! Sei al livello massimo, continua a giocare!'; }
       }
       hud();
@@ -108,6 +121,11 @@ const Quiz = (() => {
       if (!b || locked || b.disabled) return;
       if (b._o.ok) { b.classList.add('right'); win(); }
       else { missed = true; b.disabled = true; setStatus(status, cfg.tryAgain, '#EF4444'); say(b._o.say, cur.lang); }
+    });
+    q$('.qz-pick').addEventListener('click', e => {
+      const b = e.target.closest('.qz-pk');
+      if (!b) return;
+      epoch++; lv = +b.dataset.i; progress = 0; save(lv); recent = []; next();
     });
     q$('.qz-say').onclick = () => say(replay || cur.say, cur.lang);
     q$('.qz-go').onclick = next;

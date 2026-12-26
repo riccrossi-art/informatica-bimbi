@@ -67,3 +67,4 @@
   .st-chips{margin:.3rem 0}.st-chip{padding:.3rem .8rem}.st-coach{padding:.4rem .8rem;min-height:0}
   .st-top,.st-btns{margin:.4rem 0}
 }
+@media (max-height:800px) and (min-width:700px){.qz-pick{margin-bottom:.4rem}.tb-ref{margin-top:.5rem}}

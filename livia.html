@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laboratorio di Livia - Coding & English</title>
-<link rel="stylesheet" href="css/common.css?v=202611211843">
-<link rel="stylesheet" href="css/quiz.css?v=202611211843">
-<link rel="stylesheet" href="css/menu.css?v=202611211843">
-<link rel="stylesheet" href="css/livia/base.css?v=202611211843">
-<link rel="stylesheet" href="css/livia/coding.css?v=202611211843">
-<link rel="stylesheet" href="css/livia/inglese.css?v=202611211843">
-<link rel="stylesheet" href="css/livia/diagrammi.css?v=202611211843">
-<link rel="stylesheet" href="css/livia/storie.css?v=202611211843">
-<link rel="stylesheet" href="css/compact.css?v=202611211843">
-<link rel="stylesheet" href="css/break.css?v=202611211843">
+<link rel="stylesheet" href="css/common.css?v=202612260830">
+<link rel="stylesheet" href="css/quiz.css?v=202612260830">
+<link rel="stylesheet" href="css/menu.css?v=202612260830">
+<link rel="stylesheet" href="css/livia/base.css?v=202612260830">
+<link rel="stylesheet" href="css/livia/coding.css?v=202612260830">
+<link rel="stylesheet" href="css/livia/inglese.css?v=202612260830">
+<link rel="stylesheet" href="css/livia/diagrammi.css?v=202612260830">
+<link rel="stylesheet" href="css/livia/storie.css?v=202612260830">
+<link rel="stylesheet" href="css/compact.css?v=202612260830">
+<link rel="stylesheet" href="css/break.css?v=202612260830">
 </head>
 <body>
 <header>
@@ -23,7 +23,7 @@
 
 <div class="area-menu" id="areaMenu">
   <button class="area-card" data-area="coding" style="--c:#6366F1"><span class="ico">💻</span><b>Coding</b><small>Guida Byte, diagrammi di flusso, trova gli errori</small></button>
-  <button class="area-card" data-area="math" style="--c:#10B981"><span class="ico">🧮</span><b>Logica e Matematica</b><small>Calcoli, moltiplicazioni, numeri, orologio, figure, logica</small></button>
+  <button class="area-card" data-area="math" style="--c:#10B981"><span class="ico">🧮</span><b>Logica e Matematica</b><small>Calcoli, moltiplicazioni, tabelline, numeri, orologio, figure, logica</small></button>
   <button class="area-card" data-area="english" style="--c:#F59E0B"><span class="ico">🔤</span><b>Inglese</b><small>Parole e prime frasi</small></button>
   <button class="area-card" data-area="storie" style="--c:#A855F7"><span class="ico">✍️</span><b>Storie</b><small>Inventa e salva le tue storie con Gufetto</small></button>
   <button class="area-card" data-area="italiano" style="--c:#EC4899"><span class="ico">📚</span><b>Italiano</b><small>Ortografia, grammatica, lettura</small></button>
@@ -36,6 +36,7 @@
   <button class="mod-btn" data-panel="debug" data-area="coding">🔎 Trova l'errore</button>
   <button class="mod-btn" data-panel="math" data-area="math">🧮 Calcoli</button>
   <button class="mod-btn" data-panel="molt" data-area="math">✖️ Moltiplicazioni</button>
+  <button class="mod-btn" data-panel="tabelline" data-area="math">🔟 Tabelline</button>
   <button class="mod-btn" data-panel="numeri" data-area="math">🔢 Numeri</button>
   <button class="mod-btn" data-panel="orologio" data-area="math">🕒 Orologio ed Euro</button>
   <button class="mod-btn" data-panel="geometria" data-area="math">📐 Figure e Misure</button>
@@ -119,6 +120,11 @@
     <div id="lMolt" data-script="js/livia/moltiplicazioni.js"></div>
   </section>
 
+  <section id="tabelline" class="panel">
+    <h2>🔟 Tabelline fino al 10</h2>
+    <div id="lTab" data-script="js/livia/tabelline.js"></div>
+  </section>
+
   <section id="numeri" class="panel">
     <h2>🔢 Numeri fino a 999</h2>
     <div id="lNum" data-script="js/livia/numeri.js"></div>
@@ -188,23 +194,24 @@
   </section>
 </main>
 
-<script src="js/common.js?v=202611211843"></script>
-<script src="js/quiz.js?v=202611211843"></script>
-<script src="js/break.js?v=202611211843"></script>
-<script src="js/livia/robot.js?v=202611211843"></script>
-<script src="js/livia/coding.js?v=202611211843"></script>
-<script src="js/livia/debug.js?v=202611211843"></script>
-<script src="js/livia/matematica.js?v=202611211843"></script>
-<script src="js/livia/diagrammi.js?v=202611211843"></script>
-<script src="js/livia/moltiplicazioni.js?v=202611211843"></script>
-<script src="js/livia/numeri.js?v=202611211843"></script>
-<script src="js/livia/orologio.js?v=202611211843"></script>
-<script src="js/livia/geometria.js?v=202611211843"></script>
-<script src="js/livia/logica.js?v=202611211843"></script>
-<script src="js/livia/inglese-frasi.js?v=202611211843"></script>
-<script src="js/livia/storie.js?v=202611211843"></script>
-<script src="js/livia/italiano.js?v=202611211843"></script>
-<script src="js/livia/inglese-parole.js?v=202611211843"></script>
+<script src="js/common.js?v=202612260830"></script>
+<script src="js/quiz.js?v=202612260830"></script>
+<script src="js/break.js?v=202612260830"></script>
+<script src="js/livia/robot.js?v=202612260830"></script>
+<script src="js/livia/coding.js?v=202612260830"></script>
+<script src="js/livia/debug.js?v=202612260830"></script>
+<script src="js/livia/matematica.js?v=202612260830"></script>
+<script src="js/livia/diagrammi.js?v=202612260830"></script>
+<script src="js/livia/moltiplicazioni.js?v=202612260830"></script>
+<script src="js/livia/tabelline.js?v=202612260830"></script>
+<script src="js/livia/numeri.js?v=202612260830"></script>
+<script src="js/livia/orologio.js?v=202612260830"></script>
+<script src="js/livia/geometria.js?v=202612260830"></script>
+<script src="js/livia/logica.js?v=202612260830"></script>
+<script src="js/livia/inglese-frasi.js?v=202612260830"></script>
+<script src="js/livia/storie.js?v=202612260830"></script>
+<script src="js/livia/italiano.js?v=202612260830"></script>
+<script src="js/livia/inglese-parole.js?v=202612260830"></script>
 <script>
 initTabs('nav', '.mod-btn', 'panel', '.panel');
 initAreas({ menu: 'areaMenu', bar: 'areaBar', title: 'areaTitle', back: 'areaBack', nav: 'nav', btnSel: '.mod-btn', secSel: '.panel' });
